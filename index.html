@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineer Youssef Ashry | Official Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+--bg: #050811;
+--surface: rgba(15, 23, 42, 0.88);
+--surface-2: rgba(30, 41, 59, 0.55);
+--border: rgba(255, 255, 255, 0.1);
+--accent: #38bdf8;
+--accent-2: #818cf8;
+--text: #f8fafc;
+--muted: #94a3b8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: 'Cairo', sans-serif;
+background: var(--bg);
+color: var(--text);
+min-height: 100vh;
+display: flex;
+justify-content: center;
+padding: 24px 14px 44px;
+background-image:
+radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.18) 0%, transparent 42%),
+radial-gradient(circle at 85% 90%, rgba(129, 140, 248, 0.18) 0%, transparent 42%);
+}
+.wrap {
+width: 100%;
+max-width: 455px;
+background: var(--surface);
+backdrop-filter: blur(18px);
+border: 1px solid var(--border);
+border-radius: 30px;
+overflow: hidden;
+box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85);
+}
+.hero {
+padding: 28px 20px 22px;
+text-align: center;
+background: linear-gradient(180deg, rgba(56, 189, 248, 0.14) 0%, rgba(15, 23, 42, 0) 100%);
+border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.owner-banner {
+display: none;
+margin-bottom: 14px;
+padding: 9px 12px;
+border-radius: 12px;
+background: rgba(251, 191, 36, 0.16);
+border: 1px solid rgba(251, 191, 36, 0.45);
+color: #fde68a;
+font-size: 0.82rem;
+font-weight: 800;
+}
+.status-chip {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 5px 14px;
+border-radius: 99px;
+background: rgba(16, 185, 129, 0.14);
+border: 1px solid rgba(16, 185, 129, 0.35);
+color: #34d399;
+font-size: 0.78rem;
+font-weight: 700;
+margin-bottom: 18px;
+}
+.dot {
+width: 8px; height: 8px; border-radius: 50%;
+background: #10b981; box-shadow: 0 0 8px #10b981;
+}
+.avatar-frame {
+position: relative;
+width: 118px;
+height: 118px;
+margin: 0 auto 14px;
+border-radius: 50%;
+padding: 3px;
+background: linear-gradient(135deg, var(--accent), var(--accent-2), #f472b6);
+box-shadow: 0 12px 30px rgba(56, 189, 248, 0.28);
+}
+.avatar-inner {
+width: 100%;
+height: 100%;
+border-radius: 50%;
+background: #0f172a;
+overflow: hidden;
+display: flex;
+justify-content: center;
+align-items: center;
+color: var(--accent);
+font-size: 42px;
+}
+.avatar-inner img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+.name-row {
+font-family: 'Poppins', sans-serif;
+font-size: 1.45rem;
+font-weight: 800;
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 7px;
+}
+.verified { color: var(--accent); font-size: 1.08rem; }
+.role {
+color: var(--accent);
+font-size: 0.84rem;
+font-weight: 800;
+margin: 4px 0 10px;
+}
+.bio {
+color: var(--muted);
+font-size: 0.88rem;
+line-height: 1.7;
+margin-bottom: 16px;
+}
+.badges {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 7px;
+margin-bottom: 18px;
+}
+.badge {
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 255, 255, 0.09);
+color: #e2e8f0;
+padding: 5px 11px;
+border-radius: 10px;
+font-size: 0.76rem;
+font-weight: 700;
+}
+.badge i { color: var(--accent); margin-left: 4px; }
+
+.content { padding: 18px 18px 24px; }
+
+.ai-trigger {
+width: 100%;
+padding: 13px 16px;
+border-radius: 16px;
+border: 1px solid rgba(56, 189, 248, 0.5);
+background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.22));
+color: #fff;
+font-family: 'Cairo', sans-serif;
+font-weight: 800;
+font-size: 0.92rem;
+cursor: pointer;
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 9px;
+margin-bottom: 14px;
+}
+
+#chatPanel {
+display: none;
+margin-bottom: 18px;
+background: #070d1a;
+border: 1px solid rgba(56, 189, 248, 0.45);
+border-radius: 20px;
+overflow: hidden;
+text-align: right;
+}
+.chat-head {
+padding: 11px 14px;
+background: rgba(56, 189, 248, 0.14);
+border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.chat-title { font-weight: 800; font-size: 0.88rem; display: block; }
+.chat-sub { font-size: 0.7rem; color: #34d399; display: block; }
+.chat-close-btn {
+background: rgba(255, 255, 255, 0.08);
+border: 0;
+color: #fff;
+padding: 5px 10px;
+border-radius: 8px;
+font-family: 'Cairo', sans-serif;
+font-size: 0.75rem;
+cursor: pointer;
+}
+#msgs {
+height: 235px;
+padding: 12px;
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+gap: 9px;
+}
+.msg {
+max-width: 85%;
+padding: 9px 12px;
+border-radius: 14px;
+font-size: 0.84rem;
+line-height: 1.55;
+word-wrap: break-word;
+}
+.bot { background: #1e293b; color: #f8fafc; align-self: flex-start; }
+.owner-msg {
+background: rgba(251, 191, 36, 0.15);
+border: 1px solid rgba(251, 191, 36, 0.45);
+color: #fef08a;
+align-self: flex-start;
+}
+.me { background: var(--accent); color: #050811; font-weight: 800; align-self: flex-end; }
+.chat-row {
+padding: 9px;
+background: #0f172a;
+border-top: 1px solid rgba(255, 255, 255, 0.08);
+display: flex;
+gap: 7px;
+}
+#inp {
+flex: 1;
+padding: 9px 12px;
+border-radius: 11px;
+border: 1px solid rgba(255, 255, 255, 0.12);
+background: #1e293b;
+color: #fff;
+font-family: 'Cairo', sans-serif;
+font-size: 0.85rem;
+outline: none;
+}
+#sendBtn {
+padding: 0 15px;
+border: 0;
+border-radius: 11px;
+background: var(--accent);
+color: #050811;
+font-family: 'Cairo', sans-serif;
+font-weight: 800;
+font-size: 0.84rem;
+cursor: pointer;
+}
+
+.sec-label {
+font-size: 0.82rem;
+font-weight: 800;
+color: #cbd5e1;
+margin-bottom: 10px;
+text-align: right;
+}
+.links { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.card {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 13px 15px;
+border-radius: 16px;
+background: var(--surface-2);
+border: 1px solid rgba(255, 255, 255, 0.08);
+text-decoration: none;
+color: var(--text);
+}
+.card-left { display: flex; align-items: center; gap: 12px; text-align: right; }
+.ic {
+width: 42px; height: 42px; border-radius: 12px;
+display: flex; justify-content: center; align-items: center;
+font-size: 1.3rem; background: rgba(255, 255, 255, 0.06);
+}
+.wa .ic { color: #25D366; }
+.tt .ic { color: #ff0050; }
+.ig .ic { color: #E1306C; }
+.fb .ic { color: #1877F2; }
+.c-title { font-weight: 800; font-size: 0.93rem; display: block; }
+.c-sub { font-size: 0.76rem; color: var(--muted); }
+
+.map-card {
+background: rgba(15, 23, 42, 0.9);
+border: 1px solid var(--border);
+border-radius: 20px;
+padding: 13px;
+margin-bottom: 16px;
+text-align: right;
+}
+.map-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 10px;
+font-size: 0.86rem;
+font-weight: 700;
+}
+.map-top a { color: var(--accent); text-decoration: none; font-size: 0.76rem; }
+.map-frame {
+width: 100%; height: 165px; border: 0; border-radius: 14px;
+filter: invert(90%) hue-rotate(180deg);
+}
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.act-btn {
+padding: 11px; border-radius: 13px;
+font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.83rem;
+cursor: pointer; display: flex; justify-content: center; align-items: center;
+gap: 6px; text-decoration: none;
+}
+.call-btn {
+background: linear-gradient(135deg, var(--accent), var(--accent-2));
+color: #fff; border: 0;
+}
+.copy-btn {
+background: rgba(56, 189, 248, 0.1);
+color: var(--accent);
+border: 1px dashed rgba(56, 189, 248, 0.45);
+}
+.foot {
+margin-top: 18px; text-align: center;
+font-size: 0.75rem; color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<div class="hero">
+<div class="owner-banner" id="ownerBanner"></div>
+
+<div class="status-chip">
+<span class="dot"></span>
+<span id="statusText">متاح للتواصل والتعاون الإبداعي</span>
+</div>
+
+<div class="avatar-frame">
+<div class="avatar-inner">
+<img src="me.jpg" alt="Engineer Youssef Ashry" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+<i class="fa-solid fa-user-tie" style="display:none;"></i>
+</div>
+</div>
+
+<h1 class="name-row">
+Engineer Youssef Ashry
+<i class="fa-solid fa-circle-check verified"></i>
+</h1>
+<div class="role">صانع محتوى • مصمم جرافيك • حلول رقمية</div>
+<p class="bio" id="bioText">
+أهلاً بك في صفحتي الرسمية 🚀 هنا تلاقي كل حساباتي للتواصل المباشر، متابعة المحتوى، أو الدردشة مع المساعد الذكي.
+</p>
+
+<div class="badges">
+<span class="badge"><i class="fa-solid fa-pen-nib"></i>تصميم وهوية</span>
+<span class="badge"><i class="fa-solid fa-video"></i>محتوى رقمي</span>
+<span class="badge"><i class="fa-solid fa-laptop-code"></i>تطوير ويب</span>
+</div>
+</div>
+
+<div class="content">
+<button type="button" class="ai-trigger" id="toggleBtn">
+<i class="fa-solid fa-robot"></i>
+<span>فتح / إغلاق الشات الذكي 💬</span>
+</button>
+
+<div id="chatPanel">
+<div class="chat-head">
+<div>
+<span class="chat-title" id="botName">مساعد المهندس يوسف الذكي 🤖</span>
+<span class="chat-sub" id="botState">متصل الآن</span>
+</div>
+<button type="button" class="chat-close-btn" id="closeBtn">إغلاق</button>
+</div>
+<div id="msgs">
+<div class="msg bot">أهلاً بك يا هندسة! 👋 اكتب رسالتك هنا أو اكتب <b>انا المالك</b> لتفعيل وضع المالك 👑</div>
+</div>
+<div class="chat-row">
+<input type="text" id="inp" placeholder="اكتب رسالتك أو أمرك...">
+<button type="button" id="sendBtn">إرسال</button>
+</div>
+</div>
+
+<div class="sec-label">منصات التواصل الرسمية</div>
+<div class="links">
+<a href="https://wa.me/201286917621" target="_blank" class="card wa">
+<div class="card-left">
+<div class="ic"><i class="fa-brands fa-whatsapp"></i></div>
+<div><span class="c-title">واتساب (WhatsApp)</span><span class="c-sub">تواصل فوري • 01286917621</span></div>
+</div>
+<i class="fa-solid fa-chevron-left" style="color:#94a3b8;"></i>
+</a>
+
+<a href="https://www.tiktok.com/@youssef2ashry?_r=1&_t=ZS-9C8Y1Xpz42W" target="_blank" class="card tt">
+<div class="card-left">
+<div class="ic"><i class="fa-brands fa-tiktok"></i></div>
+<div><span class="c-title">تيك توك (TikTok)</span><span class="c-sub">@youssef2ashry</span></div>
+</div>
+<i class="fa-solid fa-chevron-left" style="color:#94a3b8;"></i>
+</a>
+
+<a href="https://www.instagram.com/ashry6831?knvt=ZGMyYThoejNvcjlj" target="_blank" class="card ig">
+<div class="card-left">
+<div class="ic"><i class="fa-brands fa-instagram"></i></div>
+<div><span class="c-title">إنستجرام (Instagram)</span><span class="c-sub">@ashry6831</span></div>
+</div>
+<i class="fa-solid fa-chevron-left" style="color:#94a3b8;"></i>
+</a>
+
+<a href="https://www.facebook.com/share/1J2aKd58pL/" target="_blank" class="card fb">
+<div class="card-left">
+<div class="ic"><i class="fa-brands fa-facebook-f"></i></div>
+<div><span class="c-title">فيسبوك (Facebook)</span><span class="c-sub">الصفحة الرسمية</span></div>
+</div>
+<i class="fa-solid fa-chevron-left" style="color:#94a3b8;"></i>
+</a>
+</div>
+
+<div class="map-card">
+<div class="map-top">
+<span><i class="fa-solid fa-location-dot" style="color:#ef4444;"></i> أبو كساه - الفيوم، مصر</span>
+<a href="https://maps.google.com/?q=Abu+Kasah,+Faiyum,+Egypt" target="_blank">فتح الخريطة</a>
+</div>
+<iframe class="map-frame" src="https://maps.google.com/maps?q=Abu%20Kasah,%20Faiyum,%20Egypt&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+</div>
+
+<div class="actions">
+<a href="tel:+201286917621" class="act-btn call-btn"><i class="fa-solid fa-phone"></i> اتصل بي</a>
+<button type="button" class="act-btn copy-btn" id="copyBtn"><i class="fa-solid fa-share-nodes"></i> <span id="copyLabel">نسخ الرابط</span></button>
+</div>
+
+<div class="foot">© 2026 Engineer Youssef Ashry • جميع الحقوق محفوظة</div>
+</div>
+</div>
+
+<script>
+const API_KEY = "AQ.Ab8RN6JicfNcXdzfQCLcooO0804DabHQ5HbNqN7trJ3eE23iww";
+let ownerMode = false;
+let history = [];
+
+const chatPanel = document.getElementById("chatPanel");
+const inp = document.getElementById("inp");
+
+document.getElementById("toggleBtn").addEventListener("click", function() {
+const show = chatPanel.style.display !== "block";
+chatPanel.style.display = show ? "block" : "none";
+if (show) inp.focus();
+});
+
+document.getElementById("closeBtn").addEventListener("click", function() {
+chatPanel.style.display = "none";
+});
+
+document.getElementById("copyBtn").addEventListener("click", function() {
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(window.location.href).catch(function() {});
+}
+const lbl = document.getElementById("copyLabel");
+lbl.textContent = "تم النسخ ✅";
+setTimeout(function() { lbl.textContent = "نسخ الرابط"; }, 2000);
+});
+
+function addMsg(html, cls) {
+const m = document.getElementById("msgs");
+const d = document.createElement("div");
+d.className = "msg " + cls;
+d.innerHTML = html;
+m.appendChild(d);
+m.scrollTop = m.scrollHeight;
+return d;
+}
+
+async function sendChat() {
+const txt = inp.value.trim();
+if (!txt) return;
+addMsg(txt, "me");
+inp.value = "";
+const low = txt.toLowerCase();
+
+if (low.includes("انا المالك") || low.includes("أنا المالك") || low.includes("youssef2026")) {
+ownerMode = true;
+document.getElementById("botName").textContent = "مساعد المالك يوسف 👑";
+document.getElementById("botState").textContent = "وضع المالك مُفعّل";
+addMsg("👑 <b>أهلاً يا باشمهندس يوسف!</b> تم تفعيل وضع المالك. اتكلم معايا في أي حاجة أو اكتب <code>حالتي: ...</code> أو <code>تنبيه: ...</code> أو <code>لون ذهبي</code>.", "owner-msg");
+return;
+}
+
+if (ownerMode) {
+if (txt.startsWith("حالتي:") || txt.startsWith("حالتي :")) {
+const st = txt.split(":")[1].trim();
+document.getElementById("statusText").textContent = st;
+addMsg("✅ تم تحديث الحالة إلى: <b>" + st + "</b>", "owner-msg");
+return;
+}
+if (txt.startsWith("تنبيه:") || txt.startsWith("تنبيه :")) {
+const bn = txt.split(":")[1].trim();
+const banner = document.getElementById("ownerBanner");
+banner.textContent = "📢 " + bn;
+banner.style.display = "block";
+addMsg("📢 تم نشر التنبيه أعلى الصفحة!", "owner-msg");
+return;
+}
+if (low.includes("لون ذهبي")) {
+document.documentElement.style.setProperty("--accent", "#fbbf24");
+addMsg("✨ تم تفعيل اللون الذهبي!", "owner-msg");
+return;
+}
+if (low.includes("لون ازرق") || low.includes("لون أزرق")) {
+document.documentElement.style.setProperty("--accent", "#38bdf8");
+addMsg("💎 تم إرجاع اللون الأزرق!", "owner-msg");
+return;
+}
+}
+
+const sys = ownerMode
+? "أنت المساعد الذكي للمهندس يوسف أشرف وهو الآن في وضع المالك. تكلم باللهجة المصرية بأسلوب مرح وذكي وخفيف الظل وجاريه في الكلام."
+: "أنت المساعد الذكي في صفحة المهندس يوسف أشرف (أبو كساه - الفيوم، واتساب 01286917621، تيك توك @youssef2ashry، إنستجرام @ashry6831). تكلم باللهجة المصرية الودودة وساعد الزوار وجاريهم في الكلام.";
+
+history.push({ role: "user", parts: [{ text: txt }] });
+const waitEl = addMsg("بيكتب... ✍️", ownerMode ? "owner-msg" : "bot");
+
+try {
+const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(API_KEY), {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+system_instruction: { parts: [{ text: sys }] },
+contents: history
+})
+});
+const j = await r.json();
+if (j.error) {
+waitEl.textContent = "⚠️ خطأ من API: " + j.error.message;
+return;
+}
+const ans = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts && j.candidates[0].content.parts[0] && j.candidates[0].content.parts[0].text) || "مفيش رد دلوقتي، جرب تاني! 😅";
+waitEl.innerHTML = ans.replace(/\n/g, "<br>");
+history.push({ role: "model", parts: [{ text: ans }] });
+} catch (err) {
+waitEl.textContent = "مشكلة في الاتصال بالشبكة، جرب تاني! 😅";
+}
+}
+
+document.getElementById("sendBtn").addEventListener("click", sendChat);
+inp.addEventListener("keydown", function(e) {
+if (e.key === "Enter") sendChat();
+});
+</script>
+</body>
+</html>
